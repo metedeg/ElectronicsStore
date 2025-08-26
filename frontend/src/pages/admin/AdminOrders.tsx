@@ -540,7 +540,7 @@ const AdminOrders: React.FC = () => {
                                       <div className="flex items-center space-x-4 mt-1">
                                         <div className="flex items-center space-x-2 text-sm text-gray-600">
                                           <span>Price:</span>
-                                          <span className="font-medium">{formatCurrency(item.price)}</span>
+                                          <span className="font-medium">{formatCurrency(item.unitPrice)}</span>
                                         </div>
                                         <div className="flex items-center space-x-2 text-sm text-gray-600">
                                           <span>Qty:</span>
@@ -558,7 +558,7 @@ const AdminOrders: React.FC = () => {
                                     {}
                                     <div className="text-right">
                                       <p className="text-lg font-bold text-gray-900">{formatCurrency(item.totalPrice)}</p>
-                                      <p className="text-xs text-gray-500">{formatCurrency(item.price)} × {item.quantity}</p>
+                                      <p className="text-xs text-gray-500">{formatCurrency(item.unitPrice)} × {item.quantity}</p>
                                     </div>
                                   </div>
                                 ))}

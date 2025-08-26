@@ -128,7 +128,7 @@ public class MailService {
                     </div>
                     <div class="footer">
                         <p><strong>MillerStore</strong> - Your trusted electronics partner</p>
-                        <p>📧 support@millerstore.com | 📞 1-800-ELECTRO</p>
+                        <p>📧 support@millerstore.com | 📞 0-535-ELECTRO</p>
                         <div class="social-links">
                             <a href="#">Facebook</a> |
                             <a href="#">Twitter</a> |
@@ -209,7 +209,7 @@ public class MailService {
             MimeMessageHelper helper = new MimeMessageHelper(message, true);
             helper.setTo(to);
             helper.setSubject(subject);
-            helper.setText(content, false); // Plain text email
+            helper.setText(content, false);
             mailSender.send(message);
             System.out.println("✅ Plain text email sent to " + to);
         } catch (MessagingException e) {

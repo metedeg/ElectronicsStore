@@ -4,6 +4,6 @@ public record OrderItemResponse(
         Long id,
         ProductResponse product,
         Integer quantity,
-        BigDecimal price,
+        BigDecimal unitPrice,
         BigDecimal totalPrice
 ) {}

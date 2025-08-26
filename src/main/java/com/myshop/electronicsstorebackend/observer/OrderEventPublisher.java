@@ -17,19 +17,16 @@ public class OrderEventPublisher {
     public void publishOrderPlaced(Order order) {
         log.info("Order placed event: Order ID {} for user {}", 
                 order.getId(), order.getUser().getEmail());
-        // Additional observers can be notified here
     }
     public void publishOrderCancelled(Order order) {
         log.info("Order cancelled event: Order ID {} for user {}", 
                 order.getId(), order.getUser().getEmail());
-        // Additional observers can be notified here
     }
     public void publishOrderStatusChanged(Order order, String oldStatus, String newStatus) {
         log.info("Order status changed event: Order ID {} changed from {} to {}", 
                 order.getId(), oldStatus, newStatus);
         
-        // Observer Pattern: Automatically trigger survey invitation when status changes to DELIVERED
-        if (OrderStatus.DELIVERED.name().equals(newStatus) && 
+        if (OrderStatus.DELIVERED.name().equals(newStatus) &&
             !OrderStatus.DELIVERED.name().equals(oldStatus)) {
             triggerSurveyInvitation(order);
         }
@@ -38,7 +35,6 @@ public class OrderEventPublisher {
         log.info("Order delivered event: Order ID {} for user {}", 
                 order.getId(), order.getUser().getEmail());
         
-        // Observer Pattern: Trigger survey invitation when order is delivered
         triggerSurveyInvitation(order);
     }
 
@@ -53,7 +49,6 @@ public class OrderEventPublisher {
         }
     }
 
-    // Event Listener for order delivery events (Spring Event System integration)
     @EventListener
     @Async
     public void handleOrderDeliveryEvent(OrderDeliveryEvent event) {
@@ -66,7 +61,6 @@ public class OrderEventPublisher {
         }
     }
 
-    // Custom event class for order delivery
     public static class OrderDeliveryEvent {
         private final Long orderId;
         private final String userEmail;

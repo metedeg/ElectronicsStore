@@ -13,7 +13,7 @@ public class WebMvcConfig implements WebMvcConfigurer {
         String uploadPath = Paths.get(uploadDir).toAbsolutePath().toUri().toString();
         registry.addResourceHandler("/images/**")
                 .addResourceLocations(uploadPath)
-                .setCachePeriod(3600); // Cache for 1 hour
+                .setCachePeriod(3600);
         registry.addResourceHandler("/static/**")
                 .addResourceLocations("classpath:/static/")
                 .setCachePeriod(3600);

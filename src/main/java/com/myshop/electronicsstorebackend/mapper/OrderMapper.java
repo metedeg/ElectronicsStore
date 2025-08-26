@@ -1,12 +1,21 @@
 package com.myshop.electronicsstorebackend.mapper;
 import com.myshop.electronicsstorebackend.dto.*;
 import com.myshop.electronicsstorebackend.entity.*;
+
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.Query;
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.stream.Collectors;
+
 @Component
 public class OrderMapper {
+    
+    @Autowired
+    private EntityManager entityManager;
+
     public OrderResponse toOrderResponse(Order order) {
         List<OrderItemResponse> itemResponses = null;
         if (order.getItems() != null) {
@@ -14,18 +23,22 @@ public class OrderMapper {
                     .map(this::toOrderItemResponse)
                     .collect(Collectors.toList());
         }
+
         ShippingAddressResponse shippingAddressResponse = null;
         if (order.getShippingAddress() != null) {
             shippingAddressResponse = toShippingAddressResponse(order.getShippingAddress());
         }
+
         PaymentResponse paymentResponse = null;
         if (order.getPayment() != null) {
             paymentResponse = toPaymentResponse(order.getPayment());
         }
+
         CouponResponse couponResponse = null;
         if (order.getCoupon() != null) {
             couponResponse = toCouponResponse(order.getCoupon());
         }
+
         return new OrderResponse(
                 order.getId(),
                 order.getUser().getId(),
@@ -40,9 +53,13 @@ public class OrderMapper {
                 couponResponse
         );
     }
+
     public OrderItemResponse toOrderItemResponse(OrderItem item) {
         Product product = item.getProduct();
-        String imageUrl = product.getImageUrl();
+        
+        // Primary image'ı al - sadece String olarak
+        String imageUrl = getPrimaryImageUrl(product.getId());
+        
         ProductResponse productResponse = new ProductResponse(
                 product.getId(),
                 product.getName(),
@@ -52,10 +69,11 @@ public class OrderMapper {
                 false,
                 BigDecimal.ZERO,
                 product.getStock(),
-                imageUrl,
+                imageUrl, // Primary image URL'ini kullan
                 product.getCategory() != null ? product.getCategory().getName() : null,
                 product.getBrand() != null ? product.getBrand().getName() : null
         );
+
         return new OrderItemResponse(
                 item.getId(),
                 productResponse,
@@ -64,6 +82,7 @@ public class OrderMapper {
                 item.getPrice()
         );
     }
+
     public ShippingAddressResponse toShippingAddressResponse(ShippingAddress address) {
         return new ShippingAddressResponse(
                 address.getId(),
@@ -78,6 +97,7 @@ public class OrderMapper {
                 address.getStreet()
         );
     }
+
     public PaymentResponse toPaymentResponse(Payment payment) {
         String paymentDateStr = null;
         if (payment.getPaymentDate() != null) {
@@ -92,6 +112,7 @@ public class OrderMapper {
                 paymentDateStr
         );
     }
+
     public CouponResponse toCouponResponse(Coupon coupon) {
         String discountType;
         BigDecimal discountValue;
@@ -118,11 +139,13 @@ public class OrderMapper {
                 coupon.getCreatedAt()
         );
     }
+
     public List<OrderResponse> toOrderResponseList(List<Order> orders) {
         return orders.stream()
                 .map(this::toOrderResponse)
                 .collect(Collectors.toList());
     }
+
     public OrderStatusHistoryResponse toOrderStatusHistoryResponse(OrderStatusHistory history) {
         return new OrderStatusHistoryResponse(
                 history.getId(),
@@ -132,9 +155,24 @@ public class OrderMapper {
                 history.getDescription()
         );
     }
+
     public List<OrderStatusHistoryResponse> toOrderStatusHistoryResponseList(List<OrderStatusHistory> histories) {
         return histories.stream()
                 .map(this::toOrderStatusHistoryResponse)
                 .collect(Collectors.toList());
+    }
+
+    private String getPrimaryImageUrl(Long productId) {
+        try {
+            Query query = entityManager.createQuery(
+                "SELECT pi.imageUrl FROM ProductImage pi WHERE pi.product.id = :productId AND pi.isPrimary = true", 
+                String.class
+            );
+            query.setParameter("productId", productId);
+            List<String> results = query.getResultList();
+            return results.isEmpty() ? null : results.get(0);
+        } catch (Exception e) {
+            return null; // Hata durumunda null döner
+        }
     }
 }

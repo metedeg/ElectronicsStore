@@ -5,6 +5,7 @@ import CartItem from '../components/CartItem';
 import { Button } from '../ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
 import { ShoppingBag, ArrowLeft } from 'lucide-react';
+
 const CartPage: React.FC = () => {
   const navigate = useNavigate();
   const { cart, isLoading, clearCart, isClearingCart } = useCart();

@@ -337,10 +337,6 @@ const ProductDetailPage: React.FC = () => {
                     <span className="text-sm text-gray-700">30-day return policy</span>
                   </div>
                   <div className="flex items-center space-x-3">
-                    <Shield className="h-5 w-5 text-purple-600" />
-                    <span className="text-sm text-gray-700">1-year manufacturer warranty</span>
-                  </div>
-                  <div className="flex items-center space-x-3">
                     <Headphones className="h-5 w-5 text-orange-600" />
                     <span className="text-sm text-gray-700">24/7 customer support</span>
                   </div>

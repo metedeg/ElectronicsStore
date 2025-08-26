@@ -136,7 +136,7 @@ export interface OrderItemResponse {
   id: number;
   product: ProductResponse;
   quantity: number;
-  price: number;
+  unitPrice: number;
   totalPrice: number;
 }
 export interface OrderRequest {

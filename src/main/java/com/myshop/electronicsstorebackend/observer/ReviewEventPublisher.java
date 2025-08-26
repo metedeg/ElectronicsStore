@@ -3,6 +3,7 @@ import com.myshop.electronicsstorebackend.entity.Review;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
+
 // GoF Observer Pattern: Publishes review events to interested observers
 @Component
 @RequiredArgsConstructor

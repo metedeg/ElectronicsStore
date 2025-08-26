@@ -15,6 +15,7 @@ public class PasswordResetServiceImpl implements IPasswordResetService {
     private final UserRepository userRepo;
     private final BCryptPasswordEncoder passwordEncoder;
     private final MailService mailService;
+
     @Override
     public void initiateReset(String email) {
         User user = userRepo.findByEmail(email)
@@ -27,7 +28,6 @@ public class PasswordResetServiceImpl implements IPasswordResetService {
                 .used(false)
                 .build();
         tokenRepo.save(resetToken);
-        // Send password reset email
         try {
             mailService.sendPasswordResetEmail(user.getEmail(), token);
             System.out.println("✅ Password reset email sent to: " + email);
@@ -35,9 +35,9 @@ public class PasswordResetServiceImpl implements IPasswordResetService {
             System.err.println("❌ Failed to send password reset email to: " + email + " - " + e.getMessage());
             throw new RuntimeException("Failed to send password reset email", e);
         }
-        System.out.println("🔑 Password reset token created for: " + email);
-        System.out.println("🎫 Token: " + token);
-        System.out.println("⏰ Expires at: " + resetToken.getExpiryDate());
+        System.out.println("Password reset token created for: " + email);
+        System.out.println("Token: " + token);
+        System.out.println("Expires at: " + resetToken.getExpiryDate());
     }
     @Override
     public void resetPassword(String token, String newPassword) {

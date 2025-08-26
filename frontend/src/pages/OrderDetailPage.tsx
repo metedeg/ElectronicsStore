@@ -141,7 +141,7 @@ const OrderDetailPage: React.FC = () => {
                       <p className="text-gray-600">{item.product?.categoryName}</p>
                       <div className="flex items-center space-x-4 mt-2">
                         <span className="text-sm text-gray-600">Quantity: {item.quantity}</span>
-                        <span className="text-sm text-gray-600">Unit Price: ${item.price?.toFixed(2) || '0.00'}</span>
+                        <span className="text-sm text-gray-600">Unit Price: ${item.unitPrice?.toFixed(2) || '0.00'}</span>
                       </div>
                     </div>
                     <div className="text-right">

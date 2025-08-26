@@ -170,7 +170,7 @@ const OrdersPage: React.FC = () => {
                         <div className="flex-grow">
                           <div className="text-sm font-medium">{item.product?.name || 'Unknown Product'}</div>
                           <div className="text-xs text-gray-600">
-                            Qty: {item.quantity} × ${item.price?.toFixed(2) || '0.00'}
+                            Qty: {item.quantity} × ${item.unitPrice?.toFixed(2) || '0.00'}
                           </div>
                         </div>
                         <div className="text-sm font-medium">
