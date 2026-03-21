@@ -137,7 +137,7 @@ The frontend communicates with the Spring Boot backend through RESTful APIs:
 
 ## 📝 Notes
 
-- The application uses JWT tokens stored in localStorage
+- Tokens are currently stored in localStorage for convenience. For a production-level project, the use of 'HttpOnly Cookie' is preferred.
 - API calls are automatically retried on failure
 - Token refresh is handled automatically
 - All forms include proper validation

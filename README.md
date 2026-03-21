@@ -18,7 +18,7 @@ A full‑stack e‑commerce application for electronics. It includes a Spring Bo
 
 ---
 
-## Getting Started 🚀
+## Getting Started 
 
 ### Prerequisites
 - Java 17+
@@ -37,38 +37,17 @@ Create a database and a user, or use your existing credentials.
 CREATE DATABASE electronics_store CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
 ```
 
-### Backend Configuration
-The backend reads configuration from `src/main/resources/application.properties`.
-Update the following at minimum (or set them as environment variables using Spring overrides):
-```
-spring.datasource.url=jdbc:mysql://localhost:3306/electronics_store?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
-spring.datasource.username=<your_db_user>
-spring.datasource.password=<your_db_password>
+### Environment Variables
+For security and flexibility, this project uses Environment Variables. 
+You can copy `application.properties` and create an `application-local.properties` (ignored by Git) for your local setup.
 
-# JWT
-jwt.secret=<a-strong-secret>
-jwt.expirationMs=86400000
-app.jwt.secret=<another-strong-secret>
+| Key | Example Value |
+| :--- | :--- |
+| `SPRING_MAIL_USERNAME` | `your_email@gmail.com` |
+| `SPRING_MAIL_PASSWORD` | `your_app_password` |
+| `JWT_SECRET_KEY` | `at_least_32_characters_long_random_string` |
+| `DB_PASSWORD` | `your_local_db_pass` |
 
-# App/Base URL
-app.base.url=http://localhost:8080
-
-# Mail (for verification/reset)
-spring.mail.host=smtp.gmail.com
-spring.mail.port=587
-spring.mail.username=<your_email>
-spring.mail.password=<your_app_password>
-spring.mail.properties.mail.smtp.auth=true
-spring.mail.properties.mail.smtp.starttls.enable=true
-
-# File uploads
-app.upload.dir=uploads/images
-spring.servlet.multipart.max-file-size=5MB
-spring.servlet.multipart.max-request-size=5MB
-```
-Notes:
-- Do not commit real secrets to version control. Prefer OS env vars or a separate `application-local.properties` ignored by Git.
-- Flyway is present but disabled by default (`spring.flyway.enabled=false`). Enable and manage migrations as needed.
 
 ### Run Backend (Spring Boot)
 From the project root:
@@ -152,11 +131,3 @@ npm test
 - DB connection errors: confirm MySQL is running, credentials are correct, and the database exists.
 
 ---
-
-## Contributing 🤝
-- Fork and create a feature branch.
-- Follow existing code style and add tests where relevant.
-- Open a PR with a clear description of changes.
-
-## License 📄
-This project is provided as-is. Add a license if you plan to open source it. 
